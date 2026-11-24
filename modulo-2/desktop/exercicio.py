@@ -53,10 +53,7 @@ botao = tk.Button(
    height=30,
    width=50,
    font=("Serif", 20)
-
 )
-
-
 
 nomeL.pack(pady=0)
 nome.pack(pady=5)

@@ -1,7 +1,93 @@
+
 import tkinter as tk
 
-calculadora = tk.Tk()
+window = tk.Tk()
+window.geometry('500x500')
 
-calculadora.title("Digite os números")
-calculadora.geometry("500x600")
+def sum():
+    numberOne= inputNumberOne.get()
+    numberTwo= inputNumberTwo.get()
+    if numberOne == '' or numberTwo == '':
+        return
+    else:
+        sumNumbers = float(numberOne) + float(numberTwo)
+        
+        lblResult.configure(text=f"{numberOne} + {numberTwo} = {sumNumbers}")
 
+def subtract():
+    numberOne= inputNumberOne.get()
+    numberTwo= inputNumberTwo.get()
+    if numberOne == '' or numberTwo == '':
+        return
+    else:
+        sumNumbers = float(numberOne) - float(numberTwo)
+    
+        lblResult.configure(text=f"{numberOne} - {numberTwo} = {sumNumbers}")
+
+def division():
+    numberOne= inputNumberOne.get()
+    numberTwo= inputNumberTwo.get()
+    if numberOne == '' or numberTwo == '':
+        lblResult.configure(text="Preencha os dois campos!")
+        return
+    try:
+        n1 = float(numberOne)
+        n2 = float(numberTwo)
+    except ValueError:
+        lblResult.configure(text="Digite apenas números!")
+        return
+    if n2 == 0:
+        lblResult.configure(text="Não possivel divisão por 0")
+        return
+    r = float(numberOne) / float(numberTwo)
+    
+    lblResult.configure(text=f"{numberOne} / {numberTwo} = {r}")
+
+def multiplication():
+    numberOne= inputNumberOne.get().strip()
+    numberTwo= inputNumberTwo.get().strip()
+    
+    if numberOne == '' or numberTwo == '':
+        return
+    else:
+        sumNumbers = float(numberOne) * float(numberTwo)
+        
+        lblResult.configure(text=f"{numberOne} * {numberTwo} = {sumNumbers}")
+
+welcomeTitle = tk.Label(text="Calculadora")
+welcomeTitle.pack()
+
+btnsContainer = tk.Frame(
+)
+
+lblNumberOne = tk.Label(text="Numero 1")
+lblNumberOne.pack()
+inputNumberOne = tk.Entry(width=30)
+inputNumberOne.pack()
+
+
+lblNumberTwo = tk.Label(text="Numero 2")   
+lblNumberTwo.pack()
+inputNumberTwo = tk.Entry(width=30)
+inputNumberTwo.pack()
+
+
+btnResult = tk.Button(btnsContainer,text="+", command=sum)
+btnSubtract =  tk.Button(btnsContainer,text="-", command=subtract)
+btnMultiplication =  tk.Button(btnsContainer,text="*", command=multiplication)
+btndivision =  tk.Button(btnsContainer,text="/", command=division)
+
+
+lblResult = tk.Label(window, text="Resultado: ", font=("Arial", 12))
+
+
+lblOperations = tk.Label(text='Operações:', pady=10)
+lblOperations.pack()
+btnsContainer.pack(pady=20)
+btnResult.grid(row=0, column=0,padx=5, pady=5)
+btndivision.grid(row=0,column=1,padx=5, pady=5)
+btnMultiplication.grid(row=1,column=0, padx=5, pady=5)
+btnSubtract.grid(row=1,column=1,padx=5, pady=5)
+lblResult.pack(pady=20)
+
+window.mainloop()
